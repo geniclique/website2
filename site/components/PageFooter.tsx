@@ -17,6 +17,9 @@ export default function PageFooter() {
           <Link href="/studio" className="mono-label transition-colors hover:text-(--text-mid)">
             Studio
           </Link>
+          <Link href="/blog" className="mono-label transition-colors hover:text-(--text-mid)">
+            Blog
+          </Link>
           <Link href="/contact" className="mono-label transition-colors hover:text-(--text-mid)">
             Contact
           </Link>

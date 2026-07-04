@@ -98,6 +98,88 @@ body {
 .split-line {
   padding-bottom: 0.06em;
 }
+/* Pinned sections drop their rhythm padding so the pin fills the viewport cleanly */
+.pin-tight {
+  padding-block: 0;
+}
+
+/* Blog article typography */
+.post-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-mid);
+}
+.post-body h2 {
+  margin-top: 2.5em;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: var(--text-hi);
+}
+.post-body h3 {
+  margin-top: 2em;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-hi);
+}
+.post-body p {
+  margin-top: 1.1em;
+}
+.post-body ul,
+.post-body ol {
+  margin-top: 1.1em;
+  padding-left: 1.4em;
+}
+.post-body ul {
+  list-style: disc;
+}
+.post-body ol {
+  list-style: decimal;
+}
+.post-body li {
+  margin-top: 0.45em;
+}
+.post-body li::marker {
+  color: var(--text-low);
+}
+.post-body strong {
+  color: var(--text-hi);
+  font-weight: 500;
+}
+.post-body a {
+  color: var(--color-signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 229, 255, 0.4);
+  transition: text-decoration-color 180ms;
+}
+.post-body a:hover {
+  text-decoration-color: var(--color-signal);
+}
+.post-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text-hi);
+  background: var(--color-ink-3);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.post-body blockquote {
+  margin-top: 1.4em;
+  border-left: 2px solid var(--color-highlight);
+  padding-left: 1.2em;
+  color: var(--text-hi);
+}
+.post-body hr {
+  margin-top: 2.5em;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+.post-body hr + p {
+  font-size: 0.95rem;
+  color: var(--text-low);
+}
 
 /* Layout rhythm — doc 02 §3 */
 .container-site {

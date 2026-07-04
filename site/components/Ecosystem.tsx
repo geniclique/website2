@@ -50,6 +50,7 @@ export default function Ecosystem() {
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      section.classList.add("pin-tight");
       const spokes = gsap.utils.toArray<SVGLineElement>(".eco-spoke", section);
       const nodes = gsap.utils.toArray<SVGGElement>(".eco-node", section);
       const runner = section.querySelector<SVGCircleElement>(".eco-runner");
@@ -89,6 +90,7 @@ export default function Ecosystem() {
         tl.kill();
         gsap.set([...spokes, ...nodes, ...logs], { clearProps: "all" });
         if (runner) gsap.set(runner, { clearProps: "all" });
+        section.classList.remove("pin-tight");
       };
     });
 

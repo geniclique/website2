@@ -1,11 +1,13 @@
 import Link from "next/link";
 import MenuOverlay from "./MenuOverlay";
+import Logo from "./Logo";
 
 export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-40">
       <nav className="container-site flex h-16 items-center justify-between">
-        <Link href="/" className="text-sm font-medium tracking-[0.14em] text-(--text-hi)">
+        <Link href="/" className="flex items-center gap-3 text-sm font-medium tracking-[0.14em] text-(--text-hi)">
+          <Logo className="h-8 w-auto" />
           GENI CLIQUE
         </Link>
         <div className="flex items-center gap-6">

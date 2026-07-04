@@ -4,13 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import Logo from "./Logo";
 
 const LINKS = [
   { n: "01", label: "Home", href: "/" },
   { n: "02", label: "Services", href: "/services" },
   { n: "03", label: "Work", href: "/work" },
   { n: "04", label: "Studio", href: "/studio" },
-  { n: "05", label: "Contact", href: "/contact" },
+  { n: "05", label: "Blog", href: "/blog" },
+  { n: "06", label: "Contact", href: "/contact" },
 ];
 
 /**
@@ -113,7 +115,10 @@ export default function MenuOverlay() {
         }}
       >
         <div className="container-site flex h-16 items-center justify-between">
-          <span className="text-sm font-medium tracking-[0.14em] text-(--text-hi)">GENI CLIQUE</span>
+          <span className="flex items-center gap-3 text-sm font-medium tracking-[0.14em] text-(--text-hi)">
+            <Logo className="h-8 w-auto" />
+            GENI CLIQUE
+          </span>
           <button
             ref={closeRef}
             type="button"

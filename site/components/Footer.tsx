@@ -19,6 +19,7 @@ const COLUMNS: [string, { label: string; href: string }[]][] = [
     [
       { label: "Work", href: "/work" },
       { label: "Studio", href: "/studio" },
+      { label: "Blog", href: "/blog" },
       { label: "Process", href: "/#process" },
       { label: "FAQ", href: "/#faq" },
     ],

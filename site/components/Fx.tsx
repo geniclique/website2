@@ -13,6 +13,21 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function Fx() {
   useEffect(() => {
+    // Layout settles late (font swap, Spline mount, hydration) and the
+    // pinned sections cache their positions at init — re-measure whenever
+    // the document's height actually changes, or pins drift and overlap.
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    let lastHeight = document.body.scrollHeight;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - lastHeight) < 24) return;
+      lastHeight = h;
+      clearTimeout(settle);
+      settle = setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    ro.observe(document.body);
+
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -118,7 +133,11 @@ export default function Fx() {
       return () => cleanups.forEach((fn) => fn());
     });
 
-    return () => mm.revert();
+    return () => {
+      ro.disconnect();
+      clearTimeout(settle);
+      mm.revert();
+    };
   }, []);
 
   return null;

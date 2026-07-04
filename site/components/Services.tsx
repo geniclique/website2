@@ -154,6 +154,7 @@ export default function Services() {
                   className="block w-full cursor-pointer text-left outline-none focus-visible:ring-2 focus-visible:ring-(--color-signal)"
                 >
                   <motion.div
+                    initial={false}
                     animate={{ height: open ? OPEN_H : CLOSED_H }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     className="relative w-full overflow-hidden"

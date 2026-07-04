@@ -9,6 +9,7 @@ import Services from "@/components/Services";
 import Ecosystem from "@/components/Ecosystem";
 import Agents from "@/components/Agents";
 import Workflow from "@/components/Workflow";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
 import Cases from "@/components/Cases";
 import Process from "@/components/Process";
 import Why from "@/components/Why";
@@ -33,6 +34,10 @@ export default function Home() {
         <Ecosystem />
         <Agents />
         <Workflow />
+        <ScrollTextReveal
+          eyebrow="The outcome"
+          text="We measure everything in hours returned. Hand the repetitive work to a system that never sleeps, never forgets, and never drops a lead. Then give your team their week back."
+        />
         <Cases />
         <Process />
         <Why />

@@ -94,9 +94,11 @@ body {
 .hl {
   color: var(--color-highlight);
 }
-/* SplitText line-reveal: keep descenders from clipping inside the mask */
+/* SplitText line-reveal: extend the mask box so descenders (g, y, p) aren't
+   clipped; negative margin cancels the extra space so line rhythm is unchanged. */
 .split-line {
-  padding-bottom: 0.06em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 /* Pinned sections drop their rhythm padding so the pin fills the viewport cleanly */
 .pin-tight {

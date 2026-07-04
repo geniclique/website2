@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "./Reveal";
+import SplitHeading from "./SplitHeading";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,7 +96,7 @@ export default function Ecosystem() {
   }, []);
 
   return (
-    <section ref={ref} data-bg="#121214" data-chapter="dark" className="section hairline-t">
+    <section ref={ref} data-bg="#0a0a0a" data-chapter="dark" className="section hairline-t">
       <div className="container-site grid min-h-svh items-center gap-16 lg:grid-cols-2">
         <div>
           <svg
@@ -141,13 +142,17 @@ export default function Ecosystem() {
             >
               GENI
             </text>
-            <circle className="eco-runner" r="4" fill="#4d7cff" />
+            <circle className="eco-runner" r="4" fill="#00e5ff" />
           </svg>
         </div>
         <div>
           <Reveal>
             <p className="mono-label">Integrations</p>
-            <h2 className="type-display-l mt-6 text-(--text-hi)">One system. Every tool you already use.</h2>
+          </Reveal>
+          <SplitHeading as="h2" className="type-display-l mt-6 text-(--text-hi)">
+            One system. Every tool you already use.
+          </SplitHeading>
+          <Reveal>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-(--text-mid)">
               Email to CRM to Slack to calendar to accounting — one connected system, 500+ integrations via n8n and
               custom APIs, no swivel-chair work in between.

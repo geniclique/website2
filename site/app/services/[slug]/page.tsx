@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SERVICES, getService } from "@/lib/services";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
+import SplitHeading from "@/components/SplitHeading";
 import GlowField from "@/components/GlowField";
 import ChapterObserver from "@/components/ChapterObserver";
 
@@ -62,7 +63,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <ChapterObserver />
       <Nav />
       <main id="main">
-        <section data-bg="#050505" data-chapter="dark" className="flex min-h-[80svh] flex-col justify-center pt-16">
+        <section data-bg="#030303" data-chapter="dark" className="flex min-h-[80svh] flex-col justify-center pt-16">
           <div className="container-site py-20">
             <Reveal>
               <p className="mono-label">
@@ -72,9 +73,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 / {service.number} — {service.name}
               </p>
             </Reveal>
-            <Reveal delay={100}>
-              <h1 className="type-display-xl mt-8 max-w-5xl text-(--text-hi)">{service.headline}</h1>
-            </Reveal>
+            <SplitHeading as="h1" className="type-display-xl mt-8 max-w-5xl text-(--text-hi)" immediate delay={0.2}>
+              {service.headline}
+            </SplitHeading>
             <Reveal delay={200}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-(--text-mid)">{service.definition}</p>
             </Reveal>
@@ -91,7 +92,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section data-bg="#0a0a0b" data-chapter="dark" className="section hairline-t">
+        <section data-bg="#060606" data-chapter="dark" className="section hairline-t">
           <div className="container-site grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal>
@@ -110,7 +111,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section data-bg="#121214" data-chapter="dark" className="section hairline-t">
+        <section data-bg="#0a0a0a" data-chapter="dark" className="section hairline-t">
           <div className="container-site">
             <Reveal>
               <p className="mono-label">What we build</p>
@@ -157,7 +158,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section data-bg="#0a0a0b" data-chapter="dark" className="section">
+        <section data-bg="#060606" data-chapter="dark" className="section">
           <div className="container-site grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal>
@@ -180,11 +181,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section id="cta" data-bg="#050505" data-chapter="dark" className="section relative overflow-hidden">
+        <section id="cta" data-bg="#030303" data-chapter="dark" className="section relative overflow-hidden">
           <GlowField
             blobs={[
-              { color: "#4d7cff", top: "-20%", left: "10%", size: 560 },
-              { color: "#8b5cf6", bottom: "-30%", right: "5%", size: 600, delay: "-7s" },
+              { color: "#7c3aed", top: "-20%", left: "10%", size: 560 },
+              { color: "#a855f7", bottom: "-30%", right: "5%", size: 600, delay: "-7s" },
             ]}
           />
           <div className="container-site relative text-center">

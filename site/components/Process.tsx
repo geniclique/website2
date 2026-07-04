@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import SplitHeading from "./SplitHeading";
 
 const PHASES = [
   { n: "01", name: "Map", when: "Week 1", body: "We audit your operations and find the hours. Deliverable: an automation map with ROI attached." },
@@ -15,8 +16,8 @@ export default function Process() {
           <div className="lg:sticky lg:top-32">
             <Reveal>
               <p className="mono-label">Process</p>
-              <h2 className="type-display-l mt-6 text-(--text-hi)">Weeks, not quarters.</h2>
             </Reveal>
+            <SplitHeading as="h2" className="type-display-l mt-6 text-(--text-hi)">Weeks, not quarters.</SplitHeading>
           </div>
         </div>
         <ol className="space-y-0 lg:col-span-8">

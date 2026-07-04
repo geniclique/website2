@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-0: #050505;
-  --color-ink-1: #0a0a0b;
-  --color-ink-2: #121214;
-  --color-ink-3: #1a1a1e;
-  --color-ink-4: #232328;
+  --color-ink-0: #030303;
+  --color-ink-1: #060606;
+  --color-ink-2: #0a0a0a;
+  --color-ink-3: #121212;
+  --color-ink-4: #1a1a1a;
   --color-paper-0: #fafaf8;
   --color-paper-1: #f1f1ee;
   --color-paper-2: #e7e7e3;
-  --color-signal: #4d7cff;
-  --color-silver: #c7c7cc;
+  --color-primary: #7c3aed;
+  --color-secondary: #a855f7;
+  --color-accent: #00e5ff;
+  --color-success: #10b981;
+  --color-highlight: #ffb829;
+  --color-signal: #00e5ff;
+  --color-silver: #8b8b8b;
 
   --font-sans: var(--font-satoshi), -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -21,11 +26,11 @@
 
 /* Chapter-scoped semantic tokens — flipped by ChapterObserver via body[data-theme] */
 :root {
-  --text-hi: #f4f4f5;
-  --text-mid: #a1a1aa;
-  --text-low: #71717a;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --signal-dim: rgba(77, 124, 255, 0.25);
+  --text-hi: #ffffff;
+  --text-mid: #cfcfcf;
+  --text-low: #8b8b8b;
+  --hairline: #1a1a1a;
+  --signal-dim: rgba(0, 229, 255, 0.25);
 }
 
 body[data-theme="paper"] {
@@ -85,6 +90,14 @@ body {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+/* Amber highlight for key words (brand accent) */
+.hl {
+  color: var(--color-highlight);
+}
+/* SplitText line-reveal: keep descenders from clipping inside the mask */
+.split-line {
+  padding-bottom: 0.06em;
+}
 
 /* Layout rhythm — doc 02 §3 */
 .container-site {
@@ -116,11 +129,11 @@ body {
   cursor: pointer;
 }
 .pill-primary {
-  background: var(--text-hi);
-  color: var(--color-ink-1);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #ffffff;
 }
 body[data-theme="paper"] .pill-primary {
-  color: var(--color-paper-0);
+  color: #ffffff;
 }
 .pill-secondary {
   border: 1px solid var(--hairline);
@@ -135,7 +148,7 @@ body[data-theme="paper"] .pill-primary {
   transform: scale(0.97);
 }
 .pill-secondary:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--color-secondary);
 }
 
 /* Reveal — Phase 1 scroll entrance (IntersectionObserver adds .in) */
@@ -294,7 +307,7 @@ body[data-theme="paper"] .pill-primary {
 .hero-glow {
   position: absolute;
   inset: -15%;
-  background: radial-gradient(circle at 62% 38%, rgba(77, 124, 255, 0.16), transparent 62%);
+  background: radial-gradient(circle at 62% 38%, rgba(124, 58, 237, 0.22), transparent 62%);
   transform: translateZ(-90px);
   pointer-events: none;
 }
@@ -308,12 +321,12 @@ body[data-theme="paper"] .pill-primary {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-mid);
-  background: rgba(26, 26, 30, 0.72);
+  background: rgba(10, 10, 10, 0.72);
   border: 1px solid var(--hairline);
   border-radius: 10px;
   padding: 10px 14px;
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 32px rgba(77, 124, 255, 0.16);
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.16);
   white-space: nowrap;
 }
 
@@ -322,7 +335,7 @@ body[data-theme="paper"] .pill-primary {
   width: 360px;
   height: 360px;
   border-radius: 999px;
-  background: conic-gradient(from 0deg, #4d7cff, #8b5cf6, #2dd4a0, #22d3ee, #4d7cff);
+  background: conic-gradient(from 0deg, #7c3aed, #a855f7, #00e5ff, #7c3aed);
   filter: blur(56px);
   opacity: 0.32;
   animation: ring-spin 14s linear infinite;
@@ -334,7 +347,7 @@ body[data-theme="paper"] .pill-primary {
   }
 }
 .pill-primary.magnetic:hover {
-  box-shadow: 0 0 44px rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 44px rgba(124, 58, 237, 0.5);
 }
 
 details[open] .faq-a {
@@ -348,13 +361,13 @@ details[open] .faq-a {
 }
 
 .menu-overlay {
-  background: rgba(35, 35, 40, 0.96);
+  background: rgba(6, 6, 6, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .wm-gradient {
-  background: linear-gradient(100deg, #f4f4f5 0%, #9db1ff 28%, #c4b5fd 50%, #7ee7c7 72%, #f4f4f5 100%);
+  background: linear-gradient(100deg, #ffffff 0%, #a855f7 30%, #00e5ff 60%, #ffffff 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;

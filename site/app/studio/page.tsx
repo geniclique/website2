@@ -20,7 +20,7 @@ export default function StudioPage() {
       <ChapterObserver />
       <Nav />
       <main id="main">
-        <section data-bg="#050505" data-chapter="dark" className="pt-40 pb-24">
+        <section data-bg="#030303" data-chapter="dark" className="pt-40 pb-24">
           <div className="container-site">
             <Reveal>
               <p className="mono-label">Studio</p>
@@ -43,7 +43,7 @@ export default function StudioPage() {
         </section>
         <Why />
         <StackGrid />
-        <section data-bg="#050505" data-chapter="dark" className="section hairline-t">
+        <section data-bg="#030303" data-chapter="dark" className="section hairline-t">
           <div className="container-site text-center">
             <Reveal>
               <h2 className="type-display-m mx-auto max-w-2xl text-(--text-hi)">

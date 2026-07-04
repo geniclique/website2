@@ -12,7 +12,7 @@ const STATS = [
  */
 export default function ProofStrip() {
   return (
-    <section data-bg="#0a0a0b" data-chapter="dark" className="hairline-t hairline-b">
+    <section data-bg="#060606" data-chapter="dark" className="hairline-t hairline-b">
       <div className="container-site flex flex-wrap items-center justify-between gap-6 py-10">
         {STATS.map((s) => (
           <div key={s.label} className="flex items-baseline gap-3">

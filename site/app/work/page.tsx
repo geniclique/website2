@@ -18,7 +18,7 @@ export default function WorkPage() {
       <ChapterObserver />
       <Nav />
       <main id="main">
-        <section data-bg="#050505" data-chapter="dark" className="pt-40 pb-24">
+        <section data-bg="#030303" data-chapter="dark" className="pt-40 pb-24">
           <div className="container-site">
             <Reveal>
               <p className="mono-label">Work</p>
@@ -31,7 +31,7 @@ export default function WorkPage() {
           </div>
         </section>
         <Cases />
-        <section data-bg="#0a0a0b" data-chapter="dark" className="section">
+        <section data-bg="#060606" data-chapter="dark" className="section">
           <div className="container-site text-center">
             <Reveal>
               <p className="mx-auto max-w-md text-lg text-(--text-mid)">

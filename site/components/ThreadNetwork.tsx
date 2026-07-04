@@ -62,12 +62,12 @@ export default function ThreadNetwork() {
         AI
       </text>
       <g className="thread-pulse">
-        <circle r="3.5" fill="#4d7cff">
+        <circle r="3.5" fill="#00e5ff">
           <animateMotion dur="5s" repeatCount="indefinite">
             <mpath href="#thread-run" />
           </animateMotion>
         </circle>
-        <circle r="2.2" fill="#4d7cff" opacity="0.35">
+        <circle r="2.2" fill="#00e5ff" opacity="0.35">
           <animateMotion dur="5s" begin="0.18s" repeatCount="indefinite">
             <mpath href="#thread-run" />
           </animateMotion>

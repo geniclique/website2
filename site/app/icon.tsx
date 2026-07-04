@@ -15,11 +15,11 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#050505",
+          background: "#030303",
           borderRadius: 7,
         }}
       >
-        <div style={{ display: "flex", width: 8, height: 8, borderRadius: 99, background: "#4d7cff" }} />
+        <div style={{ display: "flex", width: 8, height: 8, borderRadius: 99, background: "#00e5ff" }} />
       </div>
     ),
     size

@@ -67,7 +67,7 @@ export default function Agents() {
   }, []);
 
   return (
-    <section ref={ref} data-bg="#0a0a0b" data-chapter="dark" className="section hairline-t overflow-hidden">
+    <section ref={ref} data-bg="#060606" data-chapter="dark" className="section hairline-t overflow-hidden">
       <div className="container-site">
         <Reveal>
           <p className="mono-label">AI agents</p>

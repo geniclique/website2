@@ -24,11 +24,11 @@ export default function ContactPage() {
       <ChapterObserver />
       <Nav />
       <main id="main">
-        <section data-bg="#050505" data-chapter="dark" className="relative flex min-h-svh flex-col justify-center overflow-hidden pt-16">
+        <section data-bg="#030303" data-chapter="dark" className="relative flex min-h-svh flex-col justify-center overflow-hidden pt-16">
           <GlowField
             blobs={[
-              { color: "#4d7cff", top: "0%", right: "-8%", size: 620 },
-              { color: "#8b5cf6", bottom: "-20%", left: "-6%", size: 580, delay: "-8s" },
+              { color: "#7c3aed", top: "0%", right: "-8%", size: 620 },
+              { color: "#a855f7", bottom: "-20%", left: "-6%", size: 580, delay: "-8s" },
             ]}
           />
           <div className="container-site relative py-24">

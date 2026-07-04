@@ -18,7 +18,7 @@ export default function ServicesIndex() {
       <ChapterObserver />
       <Nav />
       <main id="main">
-        <section data-bg="#050505" data-chapter="dark" className="pt-40 pb-24">
+        <section data-bg="#030303" data-chapter="dark" className="pt-40 pb-24">
           <div className="container-site">
             <Reveal>
               <p className="mono-label">What we build</p>
@@ -28,7 +28,7 @@ export default function ServicesIndex() {
             </Reveal>
           </div>
         </section>
-        <section data-bg="#0a0a0b" data-chapter="dark" className="pb-40">
+        <section data-bg="#060606" data-chapter="dark" className="pb-40">
           <div className="container-site">
             <ul>
               {SERVICES.map((s, i) => (

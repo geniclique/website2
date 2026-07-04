@@ -5,7 +5,7 @@ const STEPS = ["Trigger — report due", "Collect — pull the numbers", "Summar
 
 export default function Workflow() {
   return (
-    <section data-bg="#0a0a0b" data-chapter="dark" className="section hairline-t">
+    <section data-bg="#060606" data-chapter="dark" className="section hairline-t">
       <div className="container-site grid gap-16 lg:grid-cols-2">
         <div>
           <div className="lg:sticky lg:top-32">

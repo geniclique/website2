@@ -28,19 +28,19 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#050505",
+          background: "#030303",
           padding: "64px 72px",
           fontFamily: "Satoshi",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", color: "#f4f4f5", fontSize: 26, letterSpacing: "0.14em" }}>GENI CLIQUE</div>
-          <div style={{ display: "flex", color: "#71717a", fontSize: 19, letterSpacing: "0.12em" }}>{eyebrow}</div>
+          <div style={{ display: "flex", color: "#ffffff", fontSize: 26, letterSpacing: "0.14em" }}>GENI CLIQUE</div>
+          <div style={{ display: "flex", color: "#8b8b8b", fontSize: 19, letterSpacing: "0.12em" }}>{eyebrow}</div>
         </div>
         <div
           style={{
             display: "flex",
-            color: "#f4f4f5",
+            color: "#ffffff",
             fontSize: 88,
             lineHeight: 1.04,
             letterSpacing: "-0.025em",
@@ -51,8 +51,8 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", flex: 1, height: 1, background: "rgba(255,255,255,0.16)" }} />
-          <div style={{ display: "flex", width: 10, height: 10, borderRadius: 99, background: "#4d7cff" }} />
-          <div style={{ display: "flex", color: "#71717a", fontSize: 20, letterSpacing: "0.08em" }}>
+          <div style={{ display: "flex", width: 10, height: 10, borderRadius: 99, background: "#00e5ff" }} />
+          <div style={{ display: "flex", color: "#8b8b8b", fontSize: 20, letterSpacing: "0.08em" }}>
             geniclique.com
           </div>
         </div>

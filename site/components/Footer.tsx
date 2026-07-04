@@ -34,11 +34,11 @@ const COLUMNS: [string, { label: string; href: string }[]][] = [
 
 export default function Footer() {
   return (
-    <footer data-bg="#050505" data-chapter="dark" className="hairline-t relative overflow-hidden">
+    <footer data-bg="#030303" data-chapter="dark" className="hairline-t relative overflow-hidden">
       <GlowField
         blobs={[
-          { color: "#4d7cff", bottom: "-30%", left: "10%", size: 700 },
-          { color: "#8b5cf6", bottom: "-40%", right: "5%", size: 640, delay: "-8s" },
+          { color: "#7c3aed", bottom: "-30%", left: "10%", size: 700 },
+          { color: "#a855f7", bottom: "-40%", right: "5%", size: 640, delay: "-8s" },
         ]}
       />
       <div className="container-site relative grid gap-12 py-20 sm:grid-cols-3">

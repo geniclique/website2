@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import GlowField from "./GlowField";
+import SplitHeading from "./SplitHeading";
 
 const FAQS = [
   {
@@ -48,20 +49,20 @@ const faqJsonLd = {
 
 export default function Faq() {
   return (
-    <section id="faq" data-bg="#0a0a0b" data-chapter="dark" className="section hairline-t relative overflow-hidden">
+    <section id="faq" data-bg="#060606" data-chapter="dark" className="section hairline-t relative overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <GlowField
         blobs={[
-          { color: "#8b5cf6", top: "10%", right: "-12%", size: 640 },
-          { color: "#4d7cff", bottom: "0%", left: "-10%", size: 540, delay: "-9s" },
+          { color: "#a855f7", top: "10%", right: "-12%", size: 640 },
+          { color: "#7c3aed", bottom: "0%", left: "-10%", size: 540, delay: "-9s" },
         ]}
       />
       <div className="container-site relative grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Reveal>
             <p className="mono-label">FAQ</p>
-            <h2 className="type-display-m mt-6 text-(--text-hi)">Straight answers.</h2>
           </Reveal>
+          <SplitHeading as="h2" className="type-display-m mt-6 text-(--text-hi)">Straight answers.</SplitHeading>
         </div>
         <div data-fx="list" className="lg:col-span-8">
           {FAQS.map((f, i) => (

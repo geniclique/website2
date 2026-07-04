@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import SplitHeading from "./SplitHeading";
 import Counter from "./Counter";
 
 const COUNTERS = [
@@ -17,8 +18,8 @@ export default function Cases() {
       <div className="container-site">
         <Reveal>
           <p className="mono-label">Field notes</p>
-          <h2 className="type-display-l mt-6 text-(--text-hi)">Proof, not promises.</h2>
         </Reveal>
+        <SplitHeading as="h2" className="type-display-l mt-6 text-(--text-hi)">Proof, not promises.</SplitHeading>
         <Reveal delay={100}>
           <article className="mt-20 grid gap-10 lg:grid-cols-12">
             <p className="mono-data text-6xl text-(--text-low) lg:col-span-2">01</p>

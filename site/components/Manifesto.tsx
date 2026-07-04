@@ -59,7 +59,7 @@ export default function Manifesto() {
   }, []);
 
   return (
-    <section ref={ref} data-bg="#0a0a0b" data-chapter="dark" className="manifesto section">
+    <section ref={ref} data-bg="#060606" data-chapter="dark" className="manifesto section">
       <div className="beats container-site text-center">
         <div className="beat">
           <p className="type-display-l mx-auto max-w-4xl text-(--text-hi)">

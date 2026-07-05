@@ -6,13 +6,15 @@ import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import ChapterObserver from "@/components/ChapterObserver";
 import PageFooter from "@/components/PageFooter";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Field notes on AI, automation, and hours returned — Blog",
+export const metadata: Metadata = seo({
+  title: "Blog — AI, Automation & Software Guides",
   description:
-    "Plain-English guides on AI employees, business automation, n8n, and modern software — written by the studio that builds them.",
-  alternates: { canonical: "/blog" },
-};
+    "Plain-English guides on AI employees, business automation, n8n and modern software — written by the Australian studio that builds them.",
+  path: "/blog",
+  keywords: ["AI blog", "automation guides", "n8n vs Zapier", "AI employees", "AI for business"],
+});
 
 export default function BlogIndex() {
   const posts = getPosts();

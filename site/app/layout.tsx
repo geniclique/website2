@@ -14,17 +14,47 @@ const satoshi = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://geniclique.com"),
   title: {
-    default: "Geni Clique — The work runs itself.",
+    default: "AI Agents, Automation & Custom Software | Geni Clique",
     template: "%s | Geni Clique",
   },
   description:
-    "Geni Clique is an AI systems studio. We design and build AI agents, automations, and custom software that take repetitive work off your team and run it around the clock.",
+    "Australian AI systems studio building AI agents, business automation and custom software that take repetitive work off your team — live in weeks, measured in hours returned. Book a free strategy call.",
+  keywords: [
+    "AI agents",
+    "AI automation",
+    "AI agency Australia",
+    "business process automation",
+    "n8n automation",
+    "custom software development",
+    "AI chatbots",
+    "AI web development",
+    "AI systems studio",
+  ],
+  applicationName: "Geni Clique",
+  authors: [{ name: "Geni Clique" }],
+  creator: "Geni Clique",
+  publisher: "Geni Clique",
+  alternates: { canonical: "/" },
   openGraph: {
+    title: "AI Agents, Automation & Custom Software | Geni Clique",
+    description:
+      "Australian AI systems studio building AI agents, automation and custom software that take repetitive work off your team — live in weeks, measured in hours returned.",
+    url: "/",
     siteName: "Geni Clique",
     type: "website",
     locale: "en_AU",
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Agents, Automation & Custom Software | Geni Clique",
+    description:
+      "Australian AI systems studio building AI agents, automation and custom software that take repetitive work off your team — live in weeks.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
 };
 
 const orgJsonLd = {
@@ -49,11 +79,20 @@ const orgJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Geni Clique",
+  url: "https://geniclique.com",
+  publisher: { "@type": "Organization", name: "Geni Clique" },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${satoshi.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased" data-theme="dark">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <a
           href="#main"
           className="mono-label sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-ink-3 focus:px-4 focus:py-2"

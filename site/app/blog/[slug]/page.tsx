@@ -20,7 +20,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", publishedTime: post.date },
+    keywords: ["AI", "automation", "business", post.title],
+    openGraph: {
+      title: `${post.title} | Geni Clique`,
+      description: post.description,
+      url: `/blog/${post.slug}`,
+      siteName: "Geni Clique",
+      type: "article",
+      locale: "en_AU",
+      publishedTime: post.date,
+      authors: ["Geni Clique"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | Geni Clique`,
+      description: post.description,
+    },
   };
 }
 

@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import Cases from "@/components/Cases";
+import { seo } from "@/lib/seo";
 import ChapterObserver from "@/components/ChapterObserver";
 import PageFooter from "@/components/PageFooter";
 
-export const metadata: Metadata = {
-  title: "Proof, not promises. — Work",
+export const metadata: Metadata = seo({
+  title: "Case Studies & Results",
   description:
-    "Field notes from systems in production: the problems they replaced, how they were built, and the hours they return every week.",
-  alternates: { canonical: "/work" },
-};
+    "Field notes from AI systems in production — the problems they replaced, how they were built, and the hours they return every week. Proof, not promises.",
+  path: "/work",
+  keywords: ["AI case studies", "automation results", "AI ROI", "Geni Clique work"],
+});
 
 export default function WorkPage() {
   return (

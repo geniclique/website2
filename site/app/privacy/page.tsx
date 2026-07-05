@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: "Privacy Policy",
   description:
-    "How Geni Clique collects, uses, stores, and protects personal information, in line with the Australian Privacy Act 1988 and the Australian Privacy Principles.",
-  alternates: { canonical: "/privacy" },
-};
+    "How Geni Clique collects, uses and protects personal information under the Australian Privacy Act 1988 and the Australian Privacy Principles.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

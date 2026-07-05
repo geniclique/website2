@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: "Terms & Conditions",
   description:
-    "The terms that govern your use of the Geni Clique website and the services we provide, under Australian law and the Australian Consumer Law.",
-  alternates: { canonical: "/terms" },
-};
+    "The terms governing your use of the Geni Clique website and services — under Australian law and the Australian Consumer Law.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

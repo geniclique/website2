@@ -2,11 +2,57 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, getService } from "@/lib/services";
+import { seo } from "@/lib/seo";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import SplitHeading from "@/components/SplitHeading";
 import GlowField from "@/components/GlowField";
 import ChapterObserver from "@/components/ChapterObserver";
+
+const SERVICE_SEO: Record<string, { title: string; description: string; keywords: string[] }> = {
+  "ai-agents": {
+    title: "AI Agents for Business — Support, Sales & Voice Bots",
+    description:
+      "Custom AI agents that answer, book, sell and support 24/7 — trained on your business and live in your tools. Built by Geni Clique and live in weeks.",
+    keywords: ["AI agents", "AI customer support", "AI sales agent", "AI voice agent", "AI chatbot for business"],
+  },
+  "ai-automation": {
+    title: "AI Business Automation — CRM, Email & Reporting",
+    description:
+      "Automate the repetitive work between your apps — CRM, email, lead nurture, proposals and reporting — with AI systems that run on rails. Live in weeks.",
+    keywords: ["AI automation", "business process automation", "CRM automation", "workflow automation Australia"],
+  },
+  "n8n-automation": {
+    title: "n8n Automation — Enterprise Workflow Automation",
+    description:
+      "Enterprise-grade n8n automation connecting 500+ apps with AI, on infrastructure you own. A Zapier alternative built and run by Geni Clique.",
+    keywords: ["n8n automation", "n8n experts", "Zapier alternative", "workflow automation", "n8n consultant"],
+  },
+  software: {
+    title: "Custom Software Development — CRMs, Portals & SaaS",
+    description:
+      "Internal tools and SaaS platforms — CRMs, client portals, dashboards and booking systems — built with AI-assisted engineering and shipped in weeks.",
+    keywords: ["custom software development", "SaaS development", "internal tools", "CRM development", "AI coding"],
+  },
+  apps: {
+    title: "Mobile App Development — iOS, Android & Cross-Platform",
+    description:
+      "iOS, Android and cross-platform apps from idea to store at startup speed — without the startup burn rate. AI-assisted app development by Geni Clique.",
+    keywords: ["mobile app development", "iOS app development", "Android app development", "React Native", "MVP development"],
+  },
+  "web-development": {
+    title: "AI Web Development — Fast, SEO-Ready Websites",
+    description:
+      "High-performing, AI-integrated websites — premium design, Lighthouse 95+, built to rank and convert. AI web development by Geni Clique.",
+    keywords: ["AI web development", "Next.js development", "website design Australia", "high-performance websites"],
+  },
+  seo: {
+    title: "SEO & GEO — Rank on Google, Get Cited by ChatGPT",
+    description:
+      "Technical, local and semantic SEO plus GEO and AEO — get found on Google and cited by AI assistants like ChatGPT. Modern SEO by Geni Clique.",
+    keywords: ["SEO Australia", "GEO", "generative engine optimization", "AEO", "AI SEO", "local SEO"],
+  },
+};
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -16,11 +62,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
-    title: `${service.headline} — ${service.name}`,
-    description: service.definition,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+  const s = SERVICE_SEO[slug];
+  return seo({
+    title: s?.title ?? `${service.headline} — ${service.name}`,
+    description: s?.description ?? service.definition,
+    path: `/services/${service.slug}`,
+    keywords: s?.keywords,
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

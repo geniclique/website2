@@ -8,13 +8,15 @@ import Why from "@/components/Why";
 import StackGrid from "@/components/StackGrid";
 import ChapterObserver from "@/components/ChapterObserver";
 import PageFooter from "@/components/PageFooter";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The studio behind the systems — About",
+export const metadata: Metadata = seo({
+  title: "About — Our AI Studio, Vision & Team",
   description:
-    "Geni Clique is an AI systems studio: senior builders who design, build, and run the AI agents, automation, and software that take repetitive work off ambitious businesses.",
-  alternates: { canonical: "/about" },
-};
+    "Meet Geni Clique, an Australian AI systems studio of senior builders. Our vision, mission, and the team who design, build and run your AI systems.",
+  path: "/about",
+  keywords: ["about Geni Clique", "AI studio Australia", "AI engineers", "AI development team"],
+});
 
 export default function AboutPage() {
   return (

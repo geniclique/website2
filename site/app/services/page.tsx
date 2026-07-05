@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/lib/services";
+import { seo } from "@/lib/seo";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import ChapterObserver from "@/components/ChapterObserver";
 
-export const metadata: Metadata = {
-  title: "Seven systems. One outcome: hours back. — Services",
+export const metadata: Metadata = seo({
+  title: "AI Agents, Automation, Software & SEO Services",
   description:
-    "AI agents, business automation, n8n workflows, custom software and apps, AI web development, and modern SEO — the seven systems Geni Clique builds.",
-  alternates: { canonical: "/services" },
-};
+    "The seven AI systems Geni Clique builds for ambitious businesses — AI agents, automation, n8n workflows, custom software, apps, AI web development and SEO.",
+  path: "/services",
+  keywords: ["AI services", "AI agents", "AI automation", "custom software development", "AI agency Australia"],
+});
 
 export default function ServicesIndex() {
   return (

@@ -6,13 +6,15 @@ import ChapterObserver from "@/components/ChapterObserver";
 import PageFooter from "@/components/PageFooter";
 import CalendlyInline from "@/components/CalendlyInline";
 import { TELEGRAM_URL, CONTACT_EMAIL } from "@/lib/site-config";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book a strategy call — Contact",
+export const metadata: Metadata = seo({
+  title: "Book a Strategy Call",
   description:
-    "Book a 30-minute strategy call with Geni Clique. We map where AI pays for itself in your business — no deck, no obligation, no jargon.",
-  alternates: { canonical: "/contact" },
-};
+    "Book a free 30-minute strategy call with Geni Clique. We map where AI pays for itself in your business — no deck, no obligation. Australia-wide, remote-first.",
+  path: "/contact",
+  keywords: ["book AI consultation", "AI strategy call", "contact Geni Clique", "AI automation quote"],
+});
 
 const NEXT_STEPS = [
   { n: "01", line: "Pick a time that suits you — 30 minutes, video or phone." },

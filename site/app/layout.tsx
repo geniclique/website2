@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import ChatWidget from "@/components/ChatWidget";
 
 const satoshi = localFont({
   src: "./fonts/Satoshi-Variable.woff2",
@@ -34,6 +35,7 @@ const orgJsonLd = {
     "AI systems studio building AI agents, business process automation, n8n workflows, custom software and apps, AI-powered websites, and modern SEO/GEO.",
   url: "https://geniclique.com",
   email: "hello@geniclique.com",
+  identifier: { "@type": "PropertyValue", propertyID: "ABN", value: "72 698 853 191" },
   areaServed: ["Australia", "Global"],
   knowsAbout: [
     "AI agents",
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <ChatWidget />
       </body>
     </html>
   );

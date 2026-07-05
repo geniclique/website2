@@ -1,6 +1,7 @@
 import Link from "next/link";
 import MenuOverlay from "./MenuOverlay";
 import Logo from "./Logo";
+import BookCallButton from "./BookCallButton";
 
 export default function Nav() {
   return (
@@ -12,9 +13,7 @@ export default function Nav() {
         </Link>
         <div className="flex items-center gap-6">
           <MenuOverlay />
-          <a href="#cta" className="pill-primary !px-5 !py-2 text-sm">
-            Book a call
-          </a>
+          <BookCallButton className="pill-primary !px-5 !py-2 text-sm" />
         </div>
       </nav>
     </header>

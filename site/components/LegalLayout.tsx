@@ -34,9 +34,9 @@ export default function LegalLayout({
           <div className="container-site">
             <div className="post-body max-w-3xl">{children}</div>
             <p className="mono-label mt-16 max-w-3xl !normal-case leading-relaxed opacity-70">
-              This document is provided as general information and is not legal advice. Geni Clique recommends having
-              it reviewed by an Australian legal practitioner before you rely on it. [Confirm entity name, ABN,
-              registered address, and governing state before publishing.]
+              Geni Clique — ABN 72 698 853 191. This document is provided as general information and is not legal
+              advice; we recommend having it reviewed by an Australian legal practitioner before you rely on it.
+              [Confirm registered entity name, address, and governing state before publishing.]
             </p>
           </div>
         </section>

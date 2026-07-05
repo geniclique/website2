@@ -17,8 +17,8 @@ const COLUMNS: [string, { label: string; href: string }[]][] = [
   [
     "Studio",
     [
+      { label: "About", href: "/about" },
       { label: "Work", href: "/work" },
-      { label: "Studio", href: "/studio" },
       { label: "Blog", href: "/blog" },
       { label: "Process", href: "/#process" },
       { label: "FAQ", href: "/#faq" },
@@ -29,6 +29,8 @@ const COLUMNS: [string, { label: string; href: string }[]][] = [
     [
       { label: "hello@geniclique.com", href: "mailto:hello@geniclique.com" },
       { label: "Book a call", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms & Conditions", href: "/terms" },
     ],
   ],
 ];
@@ -63,7 +65,15 @@ export default function Footer() {
           <span className="live-dot" />
           SYD 09:41 · systems running
         </p>
-        <p className="mono-label !normal-case">© 2026 Geni Clique. All systems operational.</p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/privacy" className="mono-label !normal-case transition-colors hover:text-(--text-hi)">
+            Privacy
+          </Link>
+          <Link href="/terms" className="mono-label !normal-case transition-colors hover:text-(--text-hi)">
+            Terms
+          </Link>
+          <p className="mono-label !normal-case">© 2026 Geni Clique. All systems operational.</p>
+        </div>
       </div>
       <p
         aria-hidden="true"

@@ -1,6 +1,8 @@
-import Reveal from "./Reveal";
-import GlowField from "./GlowField";
-import SplitHeading from "./SplitHeading";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 const FAQS = [
   {
@@ -48,37 +50,82 @@ const faqJsonLd = {
 };
 
 export default function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+
   return (
     <section id="faq" data-bg="#060606" data-chapter="dark" className="section hairline-t relative overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <GlowField
-        blobs={[
-          { color: "#a855f7", top: "10%", right: "-12%", size: 640 },
-          { color: "#7c3aed", bottom: "0%", left: "-10%", size: 540, delay: "-9s" },
-        ]}
-      />
-      <div className="container-site relative grid gap-12 lg:grid-cols-12">
+      <div className="container-site grid grid-cols-1 gap-16 lg:grid-cols-12">
+        {/* Left heading */}
         <div className="lg:col-span-4">
-          <Reveal>
+          <div className="lg:sticky lg:top-32">
             <p className="mono-label">FAQ</p>
-          </Reveal>
-          <SplitHeading as="h2" className="type-display-m mt-6 text-(--text-hi)">Straight answers.</SplitHeading>
+            <h2 className="type-display-l mt-6 text-(--text-hi)">
+              Before you ask,
+              <br />
+              <span className="text-(--text-low)">we&rsquo;ve </span>
+              <span className="hl">answered.</span>
+            </h2>
+            <p className="mt-6 max-w-[40ch] leading-relaxed text-(--text-mid)">
+              Still not sure? Email{" "}
+              <a
+                href="mailto:hello@geniclique.com"
+                className="text-(--text-hi) underline-offset-4 hover:underline"
+              >
+                hello@geniclique.com
+              </a>{" "}
+              or{" "}
+              <Link href="/contact" className="text-(--text-hi) underline-offset-4 hover:underline">
+                book a strategy call
+              </Link>
+              .
+            </p>
+          </div>
         </div>
-        <div data-fx="list" className="lg:col-span-8">
-          {FAQS.map((f, i) => (
-            <details key={f.q} className={`group py-6 ${i > 0 ? "hairline-t" : ""}`}>
-              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-xl font-medium text-(--text-hi) [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span
-                  aria-hidden="true"
-                  className="text-(--text-low) transition-transform duration-200 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="faq-a mt-4 max-w-xl leading-relaxed text-(--text-mid)">{f.a}</p>
-            </details>
-          ))}
+
+        {/* Right accordion */}
+        <div className="lg:col-span-8">
+          <ul className="flex flex-col">
+            {FAQS.map((f, i) => {
+              const isOpen = open === i;
+              return (
+                <li key={f.q} className="border-t border-(--hairline) last:border-b">
+                  <button
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="group flex w-full items-start justify-between gap-6 py-6 text-left md:py-7"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-xl font-medium leading-snug tracking-[-0.01em] text-(--text-hi)">
+                      {f.q}
+                    </span>
+                    <span
+                      className={`mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-(--hairline) text-(--text-mid) transition-all duration-500 ${
+                        isOpen ? "rotate-45 border-[#ffb829] text-[#ffb829]" : "group-hover:scale-105 group-hover:text-(--text-hi)"
+                      }`}
+                      aria-hidden
+                    >
+                      <svg viewBox="0 0 24 24" className="h-4 w-4">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.4, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="max-w-[64ch] pb-7 pr-4 leading-relaxed text-(--text-mid) md:pr-12">{f.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

@@ -64,7 +64,7 @@ export default function Team() {
                       <img
                         src={m.photo}
                         alt={`${m.name}, ${m.role}`}
-                        className="h-full w-full object-cover object-top grayscale transition-all duration-500 group-hover:grayscale-0"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div
